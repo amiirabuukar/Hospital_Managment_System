@@ -1,0 +1,23 @@
+services:
+  postgres:
+    container_name: Hospital_managmentsystem
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: amiir
+      POSTGRES_PASSWORD: amiir123
+      POSTGRES_DB: Hospital_managmentsystem_db
+    ports:
+      - "5433:5432"
+
+  pgadmin:
+    container_name: Hospital_managmentsystem11
+    restart: always
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: Hospital@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: amiir
+    ports:
+      - "5051:80"
+    depends_on:
+      - postgres
